@@ -17,28 +17,28 @@ from reportlab.platypus import TableStyle
 # ---------------------------------------------------------------------------
 
 class COLORS:
-    """Central color palette used across every template."""
+    """Central color palette — beige, Claude orange, dark green, brown."""
     # Core
-    PRIMARY       = HexColor("#1B2A4A")   # Deep navy — headers, emphasis
-    PRIMARY_LIGHT = HexColor("#2C4270")   # Lighter navy
-    SECONDARY     = HexColor("#3B82F6")   # Bright blue — accents, links
-    ACCENT        = HexColor("#10B981")   # Emerald green — positive/highlight
-    ACCENT_WARM   = HexColor("#F59E0B")   # Amber — warnings, snacks
-    ACCENT_RED    = HexColor("#EF4444")   # Red — alerts, dinner
+    PRIMARY       = HexColor("#5C4033")   # Rich brown — headers, emphasis
+    PRIMARY_LIGHT = HexColor("#7A5C4F")   # Lighter brown
+    SECONDARY     = HexColor("#E07A2F")   # Claude orange — accents, links
+    ACCENT        = HexColor("#2D5F2D")   # Dark green — positive/highlight
+    ACCENT_WARM   = HexColor("#E07A2F")   # Claude orange — warm accent
+    ACCENT_RED    = HexColor("#8B4513")   # Saddle brown — alerts
 
     # Neutrals
     WHITE         = HexColor("#FFFFFF")
-    LIGHT_BG      = HexColor("#F8FAFC")   # Page-level background tint
-    LIGHT_GRAY    = HexColor("#F1F5F9")   # Alternating rows, subtle bg
-    MID_GRAY      = HexColor("#CBD5E1")   # Borders, dividers
-    DARK_GRAY     = HexColor("#334155")   # Body text
-    NEAR_BLACK    = HexColor("#0F172A")   # Headings text
+    LIGHT_BG      = HexColor("#FDF8E8")   # Notebook yellow — page background
+    LIGHT_GRAY    = HexColor("#F7F0D8")   # Warm parchment — alternating rows
+    MID_GRAY      = HexColor("#D4C9A8")   # Warm khaki — borders, dividers
+    DARK_GRAY     = HexColor("#3E3028")   # Dark brown — body text
+    NEAR_BLACK    = HexColor("#2A1F17")   # Near-black brown — headings
 
     # Meal-plan specific
-    BREAKFAST     = HexColor("#3B82F6")   # Blue
-    LUNCH         = HexColor("#10B981")   # Green
-    DINNER        = HexColor("#EF4444")   # Red
-    SNACK         = HexColor("#F59E0B")   # Amber
+    BREAKFAST     = HexColor("#E07A2F")   # Claude orange
+    LUNCH         = HexColor("#2D5F2D")   # Dark green
+    DINNER        = HexColor("#8B4513")   # Saddle brown
+    SNACK         = HexColor("#D4912A")   # Golden amber
 
     @classmethod
     def meal_color(cls, meal_type: str) -> HexColor:
@@ -125,7 +125,7 @@ class STYLES:
         fontName=FONTS.FAMILY,
         fontSize=FONTS.SIZE_SUBTITLE,
         leading=FONTS.SIZE_SUBTITLE * 1.4,
-        textColor=HexColor("#CBD5E1"),
+        textColor=HexColor("#E8DDD0"),
         alignment=TA_LEFT,
         spaceAfter=0,
     )

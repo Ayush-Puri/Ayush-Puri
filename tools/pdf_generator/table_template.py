@@ -56,7 +56,12 @@ def _draw_header(canvas, doc, title: str, description: str, date_str: str):
     w, h = doc.pagesize
     hh = SPACING.HEADER_HEIGHT
 
+    # Notebook yellow page background
     canvas.saveState()
+    canvas.setFillColor(COLORS.LIGHT_BG)
+    canvas.rect(0, 0, w, h, fill=True, stroke=False)
+
+    # Header band
     canvas.setFillColor(COLORS.PRIMARY)
     canvas.rect(0, h - hh, w, hh, fill=True, stroke=False)
 
@@ -248,6 +253,11 @@ def generate(data: dict[str, Any] | str, output_path: str = "table.pdf") -> str:
         _draw_footer(canvas, doc, footer_text)
 
     def on_later(canvas, doc):
+        w, h = doc.pagesize
+        canvas.saveState()
+        canvas.setFillColor(COLORS.LIGHT_BG)
+        canvas.rect(0, 0, w, h, fill=True, stroke=False)
+        canvas.restoreState()
         _draw_footer(canvas, doc, footer_text)
 
     doc = BaseDocTemplate(

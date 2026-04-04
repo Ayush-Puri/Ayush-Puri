@@ -62,8 +62,12 @@ def _draw_header(canvas, doc, title: str, subtitle: str, date_str: str):
     w, h = doc.pagesize
     hh = SPACING.HEADER_HEIGHT
 
-    # Background rectangle
+    # Notebook yellow page background
     canvas.saveState()
+    canvas.setFillColor(COLORS.LIGHT_BG)
+    canvas.rect(0, 0, w, h, fill=True, stroke=False)
+
+    # Header rectangle
     canvas.setFillColor(COLORS.PRIMARY)
     canvas.rect(0, h - hh, w, hh, fill=True, stroke=False)
 
@@ -244,6 +248,11 @@ def generate(data: dict[str, Any] | str, output_path: str = "diet_plan.pdf") -> 
         _draw_footer(canvas, doc)
 
     def on_later(canvas, doc):
+        w, h = doc.pagesize
+        canvas.saveState()
+        canvas.setFillColor(COLORS.LIGHT_BG)
+        canvas.rect(0, 0, w, h, fill=True, stroke=False)
+        canvas.restoreState()
         _draw_footer(canvas, doc)
 
     doc = BaseDocTemplate(
